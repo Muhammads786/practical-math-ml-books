@@ -1,0 +1,20 @@
+name: notebooks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the pinned packages
+        run: pip install -r requirements.txt pytest nbmake nbclient
+      - name: Run every notebook in a clean kernel
+        run: pytest --nbmake **/*.ipynb
+      - name: Check every output against the saved (printed) output
+        run: python .github/scripts/check_outputs.py

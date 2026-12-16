@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+# written by the notebooks when they run
+*/core.py
+*/test_core.py
+*/figure*.png
