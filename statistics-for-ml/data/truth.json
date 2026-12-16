@@ -1,0 +1,143 @@
+{
+  "seed": 20261201,
+  "customers": {
+    "n": 5000,
+    "region_p": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ],
+    "segment_p": {
+      "new": 0.4,
+      "regular": 0.4,
+      "loyal": 0.2
+    },
+    "visit_rate": {
+      "new": 2.0,
+      "regular": 4.0,
+      "loyal": 8.0
+    },
+    "complaint_p": 0.15,
+    "churn_logit": {
+      "intercept": -0.5,
+      "visits": -0.35,
+      "new": 0.8,
+      "loyal": -0.6,
+      "complaint": 1.2
+    },
+    "note": "logit P(churn) = intercept + visits*v + new*[new] + loyal*[loyal] + complaint*c"
+  },
+  "orders": {
+    "days": 364,
+    "hours": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "online_rate": {
+      "8": 2,
+      "9": 3,
+      "10": 4,
+      "11": 4,
+      "12": 5,
+      "13": 6,
+      "14": 5,
+      "15": 4,
+      "16": 4,
+      "17": 5,
+      "18": 7,
+      "19": 9,
+      "20": 12,
+      "21": 8
+    },
+    "store_rate": {
+      "8": 3,
+      "9": 5,
+      "10": 7,
+      "11": 8,
+      "12": 9,
+      "13": 10,
+      "14": 9,
+      "15": 8,
+      "16": 8,
+      "17": 9,
+      "18": 7,
+      "19": 5,
+      "20": 3,
+      "21": 1
+    },
+    "basket_gamma": {
+      "shape": 2.0,
+      "scale": 24.0
+    },
+    "basket_mean": 48.0,
+    "basket_sd": 33.941125496954285,
+    "items": "1 + Poisson(3)",
+    "p_milk": 0.4,
+    "p_coffee_given_milk": 0.5,
+    "p_coffee_given_no_milk": 0.25,
+    "p_coffee": 0.35,
+    "fraud": {
+      "base_rate": 0.01,
+      "score_mean_fraud": 2.0,
+      "score_mean_legit": 0.0,
+      "score_sd": 1.0,
+      "flag_threshold": 1.5
+    }
+  },
+  "ab_test": {
+    "n_visitors": 8000,
+    "days": 14,
+    "p_A": 0.1,
+    "p_B": 0.115,
+    "basket_gamma": {
+      "shape": 2.0,
+      "scale": 24.0
+    }
+  },
+  "chatbot": {
+    "n_questions": 300,
+    "p_good_current": 0.72,
+    "p_good_new": 0.8,
+    "rater_flip": 0.1,
+    "p_tie_if_equal": 0.2,
+    "p_new_wins": 0.4768000000000001,
+    "p_current_wins": 0.39680000000000004,
+    "p_tie": 0.12640000000000004,
+    "win_rate_excl_ties": 0.5457875457875458
+  },
+  "weekly_sales": {
+    "intercept": 60,
+    "price": -3,
+    "promo": 5,
+    "noise_sd_weeks_13_52": 1.5,
+    "price_range": [
+      8,
+      13
+    ],
+    "p_promo": 0.35
+  },
+  "recommender": {
+    "n_sessions": 1000,
+    "weeks": [
+      40,
+      52
+    ],
+    "mean_current": 62.0,
+    "true_gain": 1.2,
+    "session_sd": 12.0,
+    "diff_sd": 6.0
+  }
+}
