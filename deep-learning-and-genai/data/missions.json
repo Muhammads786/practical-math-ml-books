@@ -1,0 +1,86 @@
+{
+ "breakfast": [
+  "milk",
+  "bread",
+  "butter",
+  "coffee beans",
+  "instant coffee",
+  "tea",
+  "juice",
+  "bananas",
+  "yoghurt"
+ ],
+ "school lunch": [
+  "wraps",
+  "cheese",
+  "apples",
+  "crackers",
+  "juice",
+  "yoghurt",
+  "rolls"
+ ],
+ "party": [
+  "chips",
+  "soft drink",
+  "sparkling water",
+  "chocolate",
+  "nuts",
+  "ice cream",
+  "pizza"
+ ],
+ "baby": [
+  "nappies",
+  "baby food",
+  "wipes",
+  "formula",
+  "bananas"
+ ],
+ "cleaning": [
+  "dishwashing liquid",
+  "laundry",
+  "paper towel",
+  "cleaner"
+ ],
+ "pet": [
+  "dog food",
+  "cat food",
+  "cat litter",
+  "pet treats"
+ ],
+ "fresh dinner": [
+  "salad",
+  "potatoes",
+  "tomatoes",
+  "onions",
+  "bread",
+  "cheese"
+ ],
+ "quick dinner": [
+  "pizza",
+  "fish fingers",
+  "frozen vegetables",
+  "ice cream",
+  "soft drink"
+ ],
+ "bathroom": [
+  "shampoo",
+  "toothpaste",
+  "soap",
+  "sunscreen"
+ ],
+ "sport": [
+  "sports drink",
+  "bananas",
+  "nuts",
+  "sparkling water",
+  "sunscreen"
+ ],
+ "baking": [
+  "butter",
+  "milk",
+  "cake",
+  "berries",
+  "chocolate",
+  "citrus"
+ ]
+}
