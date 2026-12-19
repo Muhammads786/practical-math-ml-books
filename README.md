@@ -58,7 +58,7 @@ Uncertainty, experiments and evaluation for data science and generative AI. 16 c
 
 ### Book 3: Practical Mathematics for Deep Learning and Generative AI
 
-Neural networks, embeddings, attention and language models, built from scratch. Draft: Chapters 0–8 so far, as 9 chapter notebooks and 9 practice notebooks in [`deep-learning-and-genai/`](deep-learning-and-genai/), with the Northstar data and its generator in [`deep-learning-and-genai/data/`](deep-learning-and-genai/data/). In Colab the notebooks read the data straight from this repository. Chapters 9–15 will follow.
+Neural networks, embeddings, attention and language models, built from scratch. Draft: Chapters 0–9 so far, as 10 chapter notebooks and 10 practice notebooks in [`deep-learning-and-genai/`](deep-learning-and-genai/), with the Northstar data and its generator in [`deep-learning-and-genai/data/`](deep-learning-and-genai/data/). In Colab the notebooks read the data straight from this repository. Chapters 10–15 will follow.
 
 | Chapter | Title | Notebook | Colab | Practice |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Neural networks, embeddings, attention and language models, built from scratch. 
 | 6 | Embeddings | [ch06.ipynb](deep-learning-and-genai/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch06.ipynb) | [practice](deep-learning-and-genai/ch06-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch06-practice.ipynb) |
 | 7 | Logits, softmax and | [ch07.ipynb](deep-learning-and-genai/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch07.ipynb) | [practice](deep-learning-and-genai/ch07-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch07-practice.ipynb) |
 | 8 | Search by meaning | [ch08.ipynb](deep-learning-and-genai/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch08.ipynb) | [practice](deep-learning-and-genai/ch08-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch08-practice.ipynb) |
+| 9 | Attention from scratch | [ch09.ipynb](deep-learning-and-genai/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch09.ipynb) | [practice](deep-learning-and-genai/ch09-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch09-practice.ipynb) |
 
 ## Running locally
 
