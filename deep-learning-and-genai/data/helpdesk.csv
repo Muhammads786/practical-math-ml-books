@@ -1,0 +1,121 @@
+page_id,title,sentence_no,sentence
+delivery-fees,Delivery fees,0,Home delivery costs $9 for orders under $120.
+delivery-fees,Delivery fees,1,Delivery is free for orders of $120 or more.
+delivery-fees,Delivery fees,2,Members of Northstar Plus get free delivery on every order over $50.
+delivery-fees,Delivery fees,3,The delivery fee is shown at checkout before you pay.
+delivery-times,Delivery windows,0,You can choose a one-hour delivery window between 7 am and 9 pm.
+delivery-times,Delivery windows,1,Same-day delivery is available for orders placed before 11 am.
+delivery-times,Delivery windows,2,Orders placed after 11 am are delivered from the next day.
+delivery-times,Delivery windows,3,We send a text message when your driver is 30 minutes away.
+missed-delivery,If you miss your delivery,0,"If nobody is home, the driver waits for up to 10 minutes."
+missed-delivery,If you miss your delivery,1,Chilled and frozen items are never left unattended.
+missed-delivery,If you miss your delivery,2,A missed delivery can be rebooked once at no extra cost.
+missed-delivery,If you miss your delivery,3,A second missed delivery is charged a $9 redelivery fee.
+click-collect,Click and collect,0,Click and collect is free at every Northstar store.
+click-collect,Click and collect,1,Orders are ready to collect two hours after you place them.
+click-collect,Click and collect,2,Collection lockers are open from 6 am to 11 pm.
+click-collect,Click and collect,3,Uncollected orders are cancelled and refunded after 48 hours.
+substitutions,Substitutions,0,"If an item is out of stock, we may replace it with a similar item."
+substitutions,Substitutions,1,You can turn substitutions off for each item before checkout.
+substitutions,Substitutions,2,A substitute never costs you more than the item you ordered.
+substitutions,Substitutions,3,You can refuse a substitute at the door and you will not be charged for it.
+returns,Returns,0,Most items can be returned within 30 days with proof of purchase.
+returns,Returns,1,Perishable food can be returned within 7 days if it is faulty.
+returns,Returns,2,Opened personal care items cannot be returned unless they are faulty.
+returns,Returns,3,Returns can be made at any store or by booking a pickup online.
+refunds,Refunds,0,Refunds go back to the original payment method.
+refunds,Refunds,1,Card refunds take 3 to 5 business days to appear.
+refunds,Refunds,2,Refunds to a Northstar gift card are instant.
+refunds,Refunds,3,Delivery fees are refunded only when the whole order is returned.
+damaged-items,Damaged or missing items,0,Report damaged or missing items within 48 hours of delivery.
+damaged-items,Damaged or missing items,1,Use the Help button on your order to report a problem.
+damaged-items,Damaged or missing items,2,A photo of the damaged item helps us process your claim.
+damaged-items,Damaged or missing items,3,"We refund damaged items in full, including any deposit."
+plus-membership,Northstar Plus membership,0,Northstar Plus costs $12 a month or $99 a year.
+plus-membership,Northstar Plus membership,1,Members get free delivery on orders over $50.
+plus-membership,Northstar Plus membership,2,Members get 5% off Northstar brand products.
+plus-membership,Northstar Plus membership,3,You can cancel your membership at any time in your account settings.
+plus-trial,Northstar Plus free trial,0,New members get a 30-day free trial of Northstar Plus.
+plus-trial,Northstar Plus free trial,1,The free trial is available once per household.
+plus-trial,Northstar Plus free trial,2,Your card is charged when the trial ends unless you cancel.
+plus-trial,Northstar Plus free trial,3,We email a reminder three days before the trial ends.
+rewards-points,Northstar Rewards points,0,You earn 1 point for every $1 you spend.
+rewards-points,Northstar Rewards points,1,"Every 2,000 points become a $10 voucher."
+rewards-points,Northstar Rewards points,2,Points expire 18 months after you earn them.
+rewards-points,Northstar Rewards points,3,Points are not earned on gift cards or delivery fees.
+rewards-card,Your Rewards card,0,You can add your Rewards card to the Northstar app.
+rewards-card,Your Rewards card,1,A lost Rewards card can be replaced free of charge in store.
+rewards-card,Your Rewards card,2,Points stay on your account when a card is replaced.
+rewards-card,Your Rewards card,3,One Rewards account can have up to four linked cards.
+gift-cards,Gift cards,0,Gift cards are available from $20 to $500.
+gift-cards,Gift cards,1,Gift cards are valid for three years from purchase.
+gift-cards,Gift cards,2,Gift cards can be used in store and online.
+gift-cards,Gift cards,3,Lost gift cards cannot be replaced unless they were registered.
+payment-methods,Ways to pay,0,"We accept Visa, Mastercard and American Express."
+payment-methods,Ways to pay,1,You can also pay with PayPal and Northstar gift cards.
+payment-methods,Ways to pay,2,Cash is accepted in store but not for online orders.
+payment-methods,Ways to pay,3,"Your card is charged when your order is packed, not when you place it."
+price-match,Price match promise,0,We match a lower advertised price from another Australian supermarket.
+price-match,Price match promise,1,"The item must be identical in brand, size and variety."
+price-match,Price match promise,2,Price match does not apply to clearance or member-only prices.
+price-match,Price match promise,3,Ask at the service desk or use the chat to request a price match.
+specials,Weekly specials,0,Weekly specials start every Wednesday.
+specials,Weekly specials,1,Specials end at midnight the following Tuesday.
+specials,Weekly specials,2,The specials catalogue is published online every Monday evening.
+specials,Weekly specials,3,Online orders get the special price if they are delivered during the specials week.
+allergen-info,Allergen information,0,Allergen information is listed on every product page.
+allergen-info,Allergen information,1,Northstar brand products label the 14 major allergens in bold.
+allergen-info,Allergen information,2,Bakery items may contain traces of nuts and sesame.
+allergen-info,Allergen information,3,"Always check the physical label, because recipes can change."
+gluten-free,Gluten-free products,0,Gluten-free products carry a green GF symbol on the shelf tag.
+gluten-free,Gluten-free products,1,Our gluten-free bread is baked in a separate facility.
+gluten-free,Gluten-free products,2,You can filter search results to show only gluten-free products.
+gluten-free,Gluten-free products,3,Gluten-free products contain less than 20 parts per million of gluten.
+bags,Shopping bags,0,Online orders are packed in paper bags at 15 cents each.
+bags,Shopping bags,1,You can choose bagless delivery at checkout.
+bags,Shopping bags,2,Reusable bags can be returned to any store for recycling.
+bags,Shopping bags,3,Bagless deliveries are handed over in crates that the driver takes back.
+bottle-deposit,Container deposits,0,A 10 cent deposit applies to eligible drink containers.
+bottle-deposit,Container deposits,1,The deposit is shown as a separate line on your receipt.
+bottle-deposit,Container deposits,2,You can return containers at reverse vending machines in selected stores.
+bottle-deposit,Container deposits,3,Deposits on damaged drink containers are refunded in full.
+store-hours,Store opening hours,0,Most stores are open from 7 am to 10 pm every day.
+store-hours,Store opening hours,1,Stores close at 6 pm on Christmas Eve.
+store-hours,Store opening hours,2,Stores are closed on Christmas Day and Good Friday.
+store-hours,Store opening hours,3,Store hours for your local store are shown in the app.
+quiet-hour,Quiet hour,0,Every Tuesday from 10:30 am to 11:30 am is quiet hour.
+quiet-hour,Quiet hour,1,During quiet hour we dim the lights and turn off music.
+quiet-hour,Quiet hour,2,Quiet hour is designed for customers who prefer a calmer shop.
+quiet-hour,Quiet hour,3,Checkouts stay open as usual during quiet hour.
+account,Your account,0,You can change your email address in account settings.
+account,Your account,1,Passwords must be at least 10 characters long.
+account,Your account,2,You can save up to five delivery addresses.
+account,Your account,3,Deleting your account removes your order history after 90 days.
+privacy,Privacy,0,We never sell your personal information.
+privacy,Privacy,1,You can download a copy of your data from account settings.
+privacy,Privacy,2,Marketing emails can be turned off at any time.
+privacy,Privacy,3,Shopping history is used to personalise offers only if you agree.
+app,The Northstar app,0,The Northstar app is available for iPhone and Android.
+app,The Northstar app,1,You can scan barcodes in store to check prices.
+app,The Northstar app,2,The app shows which aisle each product is in.
+app,The Northstar app,3,Shopping lists in the app are shared across your devices.
+pet-food,Pet food,0,"Pet food over 10 kg is delivered to the door, not left outside."
+pet-food,Pet food,1,Prescription pet food is not sold online.
+pet-food,Pet food,2,Northstar brand pet food has a satisfaction guarantee.
+pet-food,Pet food,3,Unopened pet food can be returned within 30 days.
+baby-products,Baby products,0,Infant formula is limited to 4 tins per order.
+baby-products,Baby products,1,Baby products are packed separately from cleaning products.
+baby-products,Baby products,2,Nappies can be bought in bulk boxes online.
+baby-products,Baby products,3,Opened infant formula cannot be returned.
+bulk-orders,Bulk and business orders,0,Orders of more than 50 of one item need 48 hours notice.
+bulk-orders,Bulk and business orders,1,Business customers can apply for a monthly account.
+bulk-orders,Bulk and business orders,2,"Bulk orders over $1,000 get free delivery."
+bulk-orders,Bulk and business orders,3,Bulk orders can be collected from the store loading dock.
+scan-go,Scan and go,0,Scan and go lets you scan items with the app as you shop.
+scan-go,Scan and go,1,You pay in the app and show the receipt at the exit.
+scan-go,Scan and go,2,Some trolleys are checked at random at the exit.
+scan-go,Scan and go,3,Alcohol cannot be bought with scan and go.
+feedback,Feedback and complaints,0,You can give feedback through the app or the website.
+feedback,Feedback and complaints,1,We reply to complaints within two business days.
+feedback,Feedback and complaints,2,Complaints that are not resolved can be escalated to a customer care manager.
+feedback,Feedback and complaints,3,Our customer care team is available from 8 am to 8 pm.
