@@ -16,8 +16,9 @@ NUM = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?(?:e[-+]?\d+)?")
 
 def masked(t):
     """Book 4: lines that start with 'measured:' report timings from the
-    machine that ran them, so only their words are compared."""
-    return "\n".join(NUM.sub("#", l) if l.lstrip().startswith("measured:") else l
+    machine that ran them, so only their words are compared (runs of
+    spaces count as one)."""
+    return "\n".join(re.sub(r" +", " ", NUM.sub("#", l)) if l.lstrip().startswith("measured:") else l
                      for l in t.split("\n"))
 
 
