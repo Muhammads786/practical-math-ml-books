@@ -58,7 +58,7 @@ Uncertainty, experiments and evaluation for data science and generative AI. 16 c
 
 ### Book 3: Practical Mathematics for Deep Learning and Generative AI
 
-Neural networks, embeddings, attention and language models, built from scratch. Draft: Chapters 0–11 so far, as 12 chapter notebooks and 12 practice notebooks in [`deep-learning-and-genai/`](deep-learning-and-genai/), with the Northstar data and its generator in [`deep-learning-and-genai/data/`](deep-learning-and-genai/data/). In Colab the notebooks read the data straight from this repository. Chapters 12–15 will follow.
+Neural networks, embeddings, attention and language models, built from scratch. Draft: Chapters 0–12 so far, as 13 chapter notebooks and 13 practice notebooks in [`deep-learning-and-genai/`](deep-learning-and-genai/), with the Northstar data and its generator in [`deep-learning-and-genai/data/`](deep-learning-and-genai/data/). In Colab the notebooks read the data straight from this repository. Chapters 13–15 will follow.
 
 | Chapter | Title | Notebook | Colab | Practice |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ Neural networks, embeddings, attention and language models, built from scratch. 
 | 9 | Attention from scratch | [ch09.ipynb](deep-learning-and-genai/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch09.ipynb) | [practice](deep-learning-and-genai/ch09-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch09-practice.ipynb) |
 | 10 | Positions and heads | [ch10.ipynb](deep-learning-and-genai/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch10.ipynb) | [practice](deep-learning-and-genai/ch10-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch10-practice.ipynb) |
 | 11 | The transformer block | [ch11.ipynb](deep-learning-and-genai/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch11.ipynb) | [practice](deep-learning-and-genai/ch11-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch11-practice.ipynb) |
+| 12 | A tiny language model | [ch12.ipynb](deep-learning-and-genai/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch12.ipynb) | [practice](deep-learning-and-genai/ch12-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch12-practice.ipynb) |
 
 ## Running locally
 

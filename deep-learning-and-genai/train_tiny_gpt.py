@@ -1,6 +1,8 @@
 """Train the tiny GPT of Chapter 12 and save it as ch12-tiny-gpt.npz.
-About 8 minutes on a laptop. The book's labs load the saved file, so
-you need this only to see the training happen or to change the model.
+About 8 minutes on a laptop. Run it in this folder after running the
+Chapter 12 notebook, which writes the core.py it imports. The book's
+labs load the saved file, so you need this only to see the training
+happen or to change the model.
 Training names: the even product ids (Chapter 7) except every 8th, which
 is held back to decide when to stop; the odd ids are never used here."""
 
