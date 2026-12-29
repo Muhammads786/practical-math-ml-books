@@ -1,0 +1,129 @@
+question_id,question,page_id,sentence_no,answer
+1,how much is delivery,delivery-fees,0,Home delivery costs $9 for orders under $120.
+2,is delivery free if i spend a lot,delivery-fees,1,Delivery is free for orders of $120 or more.
+3,what is the minimum order for free delivery,delivery-fees,1,Delivery is free for orders of $120 or more.
+4,do plus members pay for delivery,delivery-fees,2,Members of Northstar Plus get free delivery on every order over $50.
+5,can i get my groceries today,delivery-times,1,Same-day delivery is available for orders placed before 11 am.
+6,what time slots can i pick for delivery,delivery-times,0,You can choose a one-hour delivery window between 7 am and 9 pm.
+7,will you tell me when the driver is close,delivery-times,3,We send a text message when your driver is 30 minutes away.
+8,i ordered at noon when will it arrive,delivery-times,2,Orders placed after 11 am are delivered from the next day.
+9,what happens if i am not home for the delivery,missed-delivery,0,"If nobody is home, the driver waits for up to 10 minutes."
+10,will the driver leave my frozen food at the door,missed-delivery,1,Chilled and frozen items are never left unattended.
+11,can i rebook a missed delivery,missed-delivery,2,A missed delivery can be rebooked once at no extra cost.
+12,is there a fee if i miss the delivery twice,missed-delivery,3,A second missed delivery is charged a $9 redelivery fee.
+13,does click and collect cost anything,click-collect,0,Click and collect is free at every Northstar store.
+14,how soon can i pick up my order,click-collect,1,Orders are ready to collect two hours after you place them.
+15,what are the locker hours,click-collect,2,Collection lockers are open from 6 am to 11 pm.
+16,what if i forget to collect my order,click-collect,3,Uncollected orders are cancelled and refunded after 48 hours.
+17,what if something i ordered is sold out,substitutions,0,"If an item is out of stock, we may replace it with a similar item."
+18,can i stop you swapping my items,substitutions,1,You can turn substitutions off for each item before checkout.
+19,will a replacement product cost more,substitutions,2,A substitute never costs you more than the item you ordered.
+20,can i say no to a substitute,substitutions,3,You can refuse a substitute at the door and you will not be charged for it.
+21,how long do i have to return something,returns,0,Most items can be returned within 30 days with proof of purchase.
+22,can i return mouldy bread,returns,1,Perishable food can be returned within 7 days if it is faulty.
+23,can i return shampoo i opened,returns,2,Opened personal care items cannot be returned unless they are faulty.
+24,where can i return items,returns,3,Returns can be made at any store or by booking a pickup online.
+25,where does my refund go,refunds,0,Refunds go back to the original payment method.
+26,how long does a refund take to show on my card,refunds,1,Card refunds take 3 to 5 business days to appear.
+27,is a refund to a gift card faster,refunds,2,Refunds to a Northstar gift card are instant.
+28,do i get the delivery fee back,refunds,3,Delivery fees are refunded only when the whole order is returned.
+29,my eggs arrived broken what do i do,damaged-items,0,Report damaged or missing items within 48 hours of delivery.
+30,how do i report a missing item,damaged-items,1,Use the Help button on your order to report a problem.
+31,should i send a picture of the damage,damaged-items,2,A photo of the damaged item helps us process your claim.
+32,do i get my money back for damaged items,damaged-items,3,"We refund damaged items in full, including any deposit."
+33,how much does northstar plus cost,plus-membership,0,Northstar Plus costs $12 a month or $99 a year.
+34,what discount do plus members get,plus-membership,2,Members get 5% off Northstar brand products.
+35,how do i cancel my membership,plus-membership,3,You can cancel your membership at any time in your account settings.
+36,is there a free trial,plus-trial,0,New members get a 30-day free trial of Northstar Plus.
+37,can i have the trial twice,plus-trial,1,The free trial is available once per household.
+38,will i be charged after the trial,plus-trial,2,Your card is charged when the trial ends unless you cancel.
+39,do you remind me before the trial ends,plus-trial,3,We email a reminder three days before the trial ends.
+40,how many points do i get per dollar,rewards-points,0,You earn 1 point for every $1 you spend.
+41,how many points for a voucher,rewards-points,1,"Every 2,000 points become a $10 voucher."
+42,do my points expire,rewards-points,2,Points expire 18 months after you earn them.
+43,do i earn points on gift cards,rewards-points,3,Points are not earned on gift cards or delivery fees.
+44,can i put my rewards card on my phone,rewards-card,0,You can add your Rewards card to the Northstar app.
+45,i lost my rewards card,rewards-card,1,A lost Rewards card can be replaced free of charge in store.
+46,will i lose my points with a new card,rewards-card,2,Points stay on your account when a card is replaced.
+47,can my family share one rewards account,rewards-card,3,One Rewards account can have up to four linked cards.
+48,what values do gift cards come in,gift-cards,0,Gift cards are available from $20 to $500.
+49,do gift cards expire,gift-cards,1,Gift cards are valid for three years from purchase.
+50,can i use a gift card online,gift-cards,2,Gift cards can be used in store and online.
+51,can you replace a lost gift card,gift-cards,3,Lost gift cards cannot be replaced unless they were registered.
+52,do you take amex,payment-methods,0,"We accept Visa, Mastercard and American Express."
+53,can i pay with paypal,payment-methods,1,You can also pay with PayPal and Northstar gift cards.
+54,can i pay cash for an online order,payment-methods,2,Cash is accepted in store but not for online orders.
+55,when is my card charged,payment-methods,3,"Your card is charged when your order is packed, not when you place it."
+56,do you price match,price-match,0,We match a lower advertised price from another Australian supermarket.
+57,does the price match need the same size,price-match,1,"The item must be identical in brand, size and variety."
+58,can you match a clearance price,price-match,2,Price match does not apply to clearance or member-only prices.
+59,how do i ask for a price match,price-match,3,Ask at the service desk or use the chat to request a price match.
+60,when do the specials start,specials,0,Weekly specials start every Wednesday.
+61,when do specials finish,specials,1,Specials end at midnight the following Tuesday.
+62,when is the catalogue published,specials,2,The specials catalogue is published online every Monday evening.
+63,do online orders get the special price,specials,3,Online orders get the special price if they are delivered during the specials week.
+64,where can i find allergen information,allergen-info,0,Allergen information is listed on every product page.
+65,are allergens highlighted on your own brand,allergen-info,1,Northstar brand products label the 14 major allergens in bold.
+66,could the bakery bread have nuts in it,allergen-info,2,Bakery items may contain traces of nuts and sesame.
+67,do i still need to read the label,allergen-info,3,"Always check the physical label, because recipes can change."
+68,how do i spot gluten free products,gluten-free,0,Gluten-free products carry a green GF symbol on the shelf tag.
+69,is the gluten free bread made separately,gluten-free,1,Our gluten-free bread is baked in a separate facility.
+70,can i search for only gluten free items,gluten-free,2,You can filter search results to show only gluten-free products.
+71,how much gluten is in gluten free food,gluten-free,3,Gluten-free products contain less than 20 parts per million of gluten.
+72,do you charge for bags,bags,0,Online orders are packed in paper bags at 15 cents each.
+73,can i get my order without bags,bags,1,You can choose bagless delivery at checkout.
+74,where can i recycle reusable bags,bags,2,Reusable bags can be returned to any store for recycling.
+75,what happens to the crates,bags,3,Bagless deliveries are handed over in crates that the driver takes back.
+76,why is there a deposit on my drinks,bottle-deposit,0,A 10 cent deposit applies to eligible drink containers.
+77,where is the container deposit on the receipt,bottle-deposit,1,The deposit is shown as a separate line on your receipt.
+78,where can i return cans,bottle-deposit,2,You can return containers at reverse vending machines in selected stores.
+79,what are your opening hours,store-hours,0,Most stores are open from 7 am to 10 pm every day.
+80,are you open on christmas eve,store-hours,1,Stores close at 6 pm on Christmas Eve.
+81,are you open on good friday,store-hours,2,Stores are closed on Christmas Day and Good Friday.
+82,when is quiet hour,quiet-hour,0,Every Tuesday from 10:30 am to 11:30 am is quiet hour.
+83,what changes during quiet hour,quiet-hour,1,During quiet hour we dim the lights and turn off music.
+84,are checkouts open in quiet hour,quiet-hour,3,Checkouts stay open as usual during quiet hour.
+85,how do i change my email,account,0,You can change your email address in account settings.
+86,how long does my password need to be,account,1,Passwords must be at least 10 characters long.
+87,how many addresses can i save,account,2,You can save up to five delivery addresses.
+88,what happens when i delete my account,account,3,Deleting your account removes your order history after 90 days.
+89,do you sell my data,privacy,0,We never sell your personal information.
+90,can i get a copy of my data,privacy,1,You can download a copy of your data from account settings.
+91,how do i stop marketing emails,privacy,2,Marketing emails can be turned off at any time.
+92,is there an android app,app,0,The Northstar app is available for iPhone and Android.
+93,can the app scan barcodes,app,1,You can scan barcodes in store to check prices.
+94,can the app tell me which aisle,app,2,The app shows which aisle each product is in.
+95,will my big bag of dog food be left outside,pet-food,0,"Pet food over 10 kg is delivered to the door, not left outside."
+96,can i buy prescription cat food online,pet-food,1,Prescription pet food is not sold online.
+97,can i return unopened dog food,pet-food,3,Unopened pet food can be returned within 30 days.
+98,how many tins of formula can i order,baby-products,0,Infant formula is limited to 4 tins per order.
+99,can i buy nappies in bulk,baby-products,2,Nappies can be bought in bulk boxes online.
+100,can i return opened formula,baby-products,3,Opened infant formula cannot be returned.
+101,how much notice do you need for a big order,bulk-orders,0,Orders of more than 50 of one item need 48 hours notice.
+102,can my business get an account,bulk-orders,1,Business customers can apply for a monthly account.
+103,is delivery free for big orders,bulk-orders,2,"Bulk orders over $1,000 get free delivery."
+104,how does scan and go work,scan-go,0,Scan and go lets you scan items with the app as you shop.
+105,can i buy wine with scan and go,scan-go,3,Alcohol cannot be bought with scan and go.
+106,how do i give feedback,feedback,0,You can give feedback through the app or the website.
+107,how quickly do you reply to complaints,feedback,1,We reply to complaints within two business days.
+108,what hours is customer care open,feedback,3,Our customer care team is available from 8 am to 8 pm.
+109,do you sell car tyres,,,
+110,can i book a table in your cafe,,,
+111,do you deliver to new zealand,,,
+112,how much is a rewards credit card interest rate,,,
+113,can i pay with bitcoin,,,
+114,do you have a pharmacy in every store,,,
+115,what is the ceo's name,,,
+116,can i rent a carpet cleaner,,,
+117,do you offer cooking classes,,,
+118,is there parking at every store,,,
+119,do you sell mobile phone plans,,,
+120,can i order a birthday cake with a photo,,,
+121,do you deliver on boxing day,,,
+122,how do i become a supplier,,,
+123,what are your job vacancies,,,
+124,can i return a gift card for cash,,,
+125,do you have halal certified meat,,,
+126,how much is delivery to a remote area,,,
+127,can i change my delivery window after ordering,,,
+128,do you sell fresh flowers,,,

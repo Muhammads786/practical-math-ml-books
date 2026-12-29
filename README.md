@@ -79,6 +79,14 @@ Neural networks, embeddings, attention and language models, built from scratch. 
 | 14 | Grounded answers | [ch14.ipynb](deep-learning-and-genai/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch14.ipynb) | [practice](deep-learning-and-genai/ch14-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch14-practice.ipynb) |
 | 15 | The board’s decision | [ch15.ipynb](deep-learning-and-genai/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch15.ipynb) | [practice](deep-learning-and-genai/ch15-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/deep-learning-and-genai/ch15-practice.ipynb) |
 
+### Book 4: Applied Optimisation and Numerical Computing for AI
+
+Faster, smaller and still correct: fair benchmarks, floating point, vectorisation, optimisers, approximate search and quantisation with quality gates. Draft: Chapter 0, in [`optimisation-for-ai/`](optimisation-for-ai/), with the data in [`optimisation-for-ai/data/`](optimisation-for-ai/data/). Output lines that start with `measured:` hold timings, which depend on the machine; the checks compare those lines with their numbers masked, and every other line exactly.
+
+| Chapter | Topic | Notebook | Open in Colab | Practice |
+|---|---|---|---|---|
+| 0 | Start here: measuring speed fairly | [ch00.ipynb](optimisation-for-ai/ch00.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch00.ipynb) | [practice](optimisation-for-ai/ch00-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch00-practice.ipynb) |
+
 ## Running locally
 
 ```bash
