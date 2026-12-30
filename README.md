@@ -81,7 +81,7 @@ Neural networks, embeddings, attention and language models, built from scratch. 
 
 ### Book 4: Applied Optimisation and Numerical Computing for AI
 
-Faster, smaller and still correct: fair benchmarks, floating point, vectorisation, optimisers, approximate search and quantisation with quality gates. Draft: Chapters 0–4, in [`optimisation-for-ai/`](optimisation-for-ai/), with the data in [`optimisation-for-ai/data/`](optimisation-for-ai/data/). Output lines that start with `measured:` hold timings, which depend on the machine; the checks compare those lines with their numbers masked, and every other line exactly.
+Faster, smaller and still correct: fair benchmarks, floating point, vectorisation, optimisers, approximate search and quantisation with quality gates. Draft: Chapters 0–5, in [`optimisation-for-ai/`](optimisation-for-ai/), with the data in [`optimisation-for-ai/data/`](optimisation-for-ai/data/). Output lines that start with `measured:` hold timings, which depend on the machine; the checks compare those lines with their numbers masked, and every other line exactly.
 
 | Chapter | Topic | Notebook | Open in Colab | Practice |
 |---|---|---|---|---|
@@ -90,6 +90,7 @@ Faster, smaller and still correct: fair benchmarks, floating point, vectorisatio
 | 2 | Vectorise, batch and fit in memory | [ch02.ipynb](optimisation-for-ai/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch02.ipynb) | [practice](optimisation-for-ai/ch02-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch02-practice.ipynb) |
 | 3 | Optimisers against the clock | [ch03.ipynb](optimisation-for-ai/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch03.ipynb) | [practice](optimisation-for-ai/ch03-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch03-practice.ipynb) |
 | 4 | Smaller and approximate, with quality gates | [ch04.ipynb](optimisation-for-ai/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch04.ipynb) | [practice](optimisation-for-ai/ch04-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch04-practice.ipynb) |
+| 5 | The memory of attention | [ch05.ipynb](optimisation-for-ai/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch05.ipynb) | [practice](optimisation-for-ai/ch05-practice.ipynb) · [Colab](https://colab.research.google.com/github/Muhammads786/practical-math-ml-books/blob/main/optimisation-for-ai/ch05-practice.ipynb) |
 
 ## Running locally
 
