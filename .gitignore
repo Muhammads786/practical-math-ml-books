@@ -5,3 +5,4 @@ __pycache__/
 */test_core.py
 */figure*.png
 */ch06-*.npy
+*/ch07-*.json
