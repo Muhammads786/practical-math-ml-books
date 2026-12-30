@@ -4,3 +4,4 @@ __pycache__/
 */core.py
 */test_core.py
 */figure*.png
+*/ch06-*.npy

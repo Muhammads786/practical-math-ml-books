@@ -11,7 +11,7 @@ import nbformat
 from nbclient import NotebookClient
 
 
-NUM = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?(?:e[-+]?\d+)?")
+NUM = re.compile(r"[-+]?\d+(?:,\d{3})*(?:\.\d+)?(?:e[-+]?\d+)?")
 
 
 def masked(t):
