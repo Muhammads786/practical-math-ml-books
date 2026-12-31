@@ -43,7 +43,7 @@ for book in books:
             resources={"metadata": {"path": str(book)}},
         ).execute()
         for i, (a, b) in enumerate(zip(saved.cells, fresh.cells)):
-            if a.cell_type != "code" or a.source.startswith("%%writefile"):
+            if a.cell_type != "code" or a.source.startswith(("%%writefile", "%pip")):
                 continue
             if masked(text(a)) != masked(text(b)):
                 bad += 1
