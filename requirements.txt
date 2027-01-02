@@ -1,7 +1,8 @@
 # Tested with Python 3.13. Google Colab already has these packages; locally run:
 #   pip install -r requirements.txt
-# PyTorch (Book 6) comes from PyTorch's processor-only index, a much smaller download.
---extra-index-url https://download.pytorch.org/whl/cpu
+# PyTorch (Book 6) comes from PyPI: the same build the book's outputs were made with.
+# (The processor-only build from download.pytorch.org is smaller, but its trained-model
+# numbers can differ slightly from the book's.)
 numpy==2.5.3
 pandas==3.1.2
 scipy==1.18.1
