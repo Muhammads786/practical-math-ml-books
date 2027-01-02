@@ -51,11 +51,11 @@ for book in books:
             if masked(text(a)) != masked(text(b)):
                 bad += 1
                 print(f"MISMATCH {path} cell {i}:\n  saved: {text(a)!r}\n  now:   {text(b)!r}")
-            book = a.metadata.get("book_expected")   # the output printed in the book
-            if book is not None and masked(book.rstrip("\n")) != masked(text(b).rstrip("\n")):
+            printed = a.metadata.get("book_expected")   # the output printed in the book
+            if printed is not None and masked(printed.rstrip("\n")) != masked(text(b).rstrip("\n")):
                 bad += 1
-                print(f"NOT AS PRINTED {path} cell {i}:\n  book: {book!r}\n  now:  {text(b)!r}")
-            checked += book is not None
+                print(f"NOT AS PRINTED {path} cell {i}:\n  book: {printed!r}\n  now:  {text(b)!r}")
+            checked += printed is not None
         print(f"checked {path}")
 if bad:
     sys.exit(f"{bad} output(s) differ from the book")
