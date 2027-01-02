@@ -7,6 +7,17 @@ on:
 jobs:
   run-notebooks:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        book:
+          - mathematics-for-ml
+          - statistics-for-ml
+          - deep-learning-and-genai
+          - optimisation-for-ai
+          - applied-machine-learning
+          - deep-learning-in-practice
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,7 +25,7 @@ jobs:
           python-version: "3.13"
       - name: Install the pinned packages
         run: pip install -r requirements.txt pytest nbmake nbclient
-      - name: Run every notebook in a clean kernel
-        run: pytest --nbmake **/*.ipynb
-      - name: Check every output against the saved (printed) output
-        run: python .github/scripts/check_outputs.py
+      - name: Run the practice notebooks in a clean kernel
+        run: pytest --nbmake ${{ matrix.book }}/*practice*.ipynb
+      - name: Run every chapter notebook and check each output against the book
+        run: python .github/scripts/check_outputs.py ${{ matrix.book }}

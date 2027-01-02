@@ -10,6 +10,7 @@ book depends on how a library version draws or samples.
 Files
   dockets.npz       handwritten digits from scanned delivery dockets, 28 x 28 grey
   catalogue.npz     product photos from Northstar's studio, 32 x 32 colour, 10 classes
+  catalogue_newstudio.npz  2,000 photos from the new studio: warmer light, wider lens (Chapter 8)
   supplier.npz      a supplier's larger catalogue in a different photo style (pretraining)
   shelves.npz       64 x 64 shelf photos with a pixel mask of empty gaps
   reviews.csv       short customer reviews with a 1-5 star rating
@@ -20,7 +21,7 @@ Needs numpy, pillow, scipy and pandas. No fonts: digits are drawn from strokes.
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy.ndimage import center_of_mass, gaussian_filter, map_coordinates, shift
 
 HERE = Path(__file__).resolve().parent
@@ -178,7 +179,7 @@ def _shade(c, f):
     return tuple(int(max(0, min(255, v * f))) for v in c)
 
 
-def draw_product(k, rng, style, S=96):
+def draw_product(k, rng, style, S=96, zoom=1.0):
     """One product photo. style 'studio' (Northstar) or 'supplier' (flat catalogue art)."""
     if style == "studio":
         top, bot = np.array(_col(rng, (0, .25), (.55, .95))), np.array(_col(rng, (0, .25), (.35, .8)))
@@ -192,9 +193,12 @@ def draw_product(k, rng, style, S=96):
     dr = ImageDraw.Draw(im)
     c = _col(rng) if style == "studio" else _col(rng, (.6, 1), (.75, 1))
     c2 = _shade(c, .7)
-    sc = rng.uniform(.6, 1.1) if style == "studio" else rng.uniform(.95, 1.15)
-    jit = 8 if style == "studio" else 4
+    sc = (rng.uniform(.45, 1.2) if style == "studio" else rng.uniform(.95, 1.15)) * zoom
+    jit = 13 if style == "studio" else 4
     cx, cy = S / 2 + rng.normal(0, jit), S / 2 + rng.normal(0, jit)
+    if style == "studio" and rng.random() < .3:         # product close to the backdrop colour
+        c = tuple(int(v) for v in (np.array(c) * .4 + bg[S // 2, S // 2] * .6))
+        c2 = _shade(c, .8)
     if style == "studio" and rng.random() < .35:        # a prop left on the set
         px, py, pr = rng.uniform(0, S, 2).tolist() + [rng.uniform(6, 16)]
         pc = _col(rng, (0, .5), (.3, .9))
@@ -264,14 +268,31 @@ def draw_product(k, rng, style, S=96):
         poly([(.16, .62), (.44, .58), (.5, .42), (.64, .44), (.86, .66), (.86, .76), (.16, .76)], c)
         dr.rectangle(box(.16, .76, .86, .82), fill=(240, 240, 240) if rng.random() < .6 else c2,
                      outline=outline, width=ow)
+    if style == "studio" and rng.random() < .3:         # something in front of the product
+        px, py = cx + rng.normal(0, S * .18), cy + rng.normal(0, S * .18)
+        pr = rng.uniform(8, 20)
+        dr = ImageDraw.Draw(im)
+        dr.ellipse([px - pr, py - pr, px + pr, py + pr], fill=_col(rng, (0, .6), (.2, .9)))
+    if style == "studio" and rng.random() < .25:        # out of focus
+        im = im.filter(ImageFilter.GaussianBlur(rng.uniform(1.5, 3.5)))
+    if style == "studio":                               # a squat or tall version of the product
+        w = int(S * rng.uniform(.8, 1.2))
+        im = im.resize((w, S), Image.BILINEAR)
+        im = im.crop(((w - S) // 2, 0, (w - S) // 2 + S, S)) if w >= S else \
+            ImageOps.pad(im, (S, S), color=tuple(int(v) for v in bg[S // 2, 0]))
     a = np.asarray(im, float)
     if style == "studio":                               # light, colour cast and sensor noise
-        a = a * rng.uniform(.75, 1.15) + rng.normal(0, 8, 3)
-        a = a + rng.normal(0, 2, a.shape)
+        a = a * rng.uniform(.6, 1.25) + rng.normal(0, 14, 3)
+        a = a + rng.normal(0, 5, a.shape)
     img = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     if rng.random() < .5:
         img = img.transpose(Image.FLIP_LEFT_RIGHT)
-    img = img.rotate(rng.normal(0, 6), resample=Image.BILINEAR, fillcolor=tuple(int(v) for v in a[2, 2]))
+    edge = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]).mean(0)
+    img = img.rotate(rng.normal(0, 12 if style == "studio" else 6), resample=Image.BILINEAR,
+                     fillcolor=tuple(int(v) for v in edge))
+    if style == "studio":                               # the camera frames a little tighter
+        m = S // 8
+        img = img.crop((m, m, S - m, S - m))
     return np.asarray(img.resize((32, 32), Image.LANCZOS))
 
 
@@ -283,9 +304,25 @@ def make_catalogue(n, style, seed, name):
     return X, y
 
 
+def make_new_studio(n=2_000, seed=66, name="catalogue_newstudio.npz"):
+    """Photos from Northstar's new studio (Chapter 8): warmer, brighter lights, and a
+    wider lens, so products look smaller and sit anywhere in the frame."""
+    rng = np.random.default_rng(seed)
+    y = rng.integers(0, 10, n)
+    out = []
+    for k in y:
+        a = draw_product(int(k), rng, "studio", zoom=0.75).astype(float)
+        a = a * np.array([1.18, 1.02, 0.74]) * rng.uniform(1.0, 1.2) + 12   # warm light
+        out.append(a.clip(0, 255).astype(np.uint8))
+    np.savez_compressed(HERE / name, images=np.stack(out), labels=y.astype(np.int64),
+                        classes=np.array(CLASSES))
+
+
 # ----------------------------------------------------------------- shelves
 def make_shelves(n=1_500, seed=63, S=64):
-    """Shelf photos: three shelves of products; the mask marks empty gaps (1) to restock."""
+    """Shelf photos: three shelves of products; the mask marks empty gaps (1) to restock.
+    The back wall has panels and pegboard holes; some products are close to its colour,
+    some are pushed to the back (dark and short, but not a gap); photos may be soft."""
     rng = np.random.default_rng(seed)
     X = np.zeros((n, S, S, 3), np.uint8)
     M = np.zeros((n, S, S), np.uint8)
@@ -294,6 +331,13 @@ def make_shelves(n=1_500, seed=63, S=64):
         im = Image.new("RGB", (S, S), tuple(int(v) for v in back))
         mask = Image.new("L", (S, S), 0)
         dr, dm = ImageDraw.Draw(im), ImageDraw.Draw(mask)
+        seam = tuple(int(v) for v in back * .8)
+        for x in range(int(rng.integers(0, 16)), S, 16):      # panel seams
+            dr.line([x, 0, x, S], fill=seam)
+        if rng.random() < .5:                                   # pegboard holes
+            for yy in range(2, S, 5):
+                for xx in range(2 + (yy // 5) % 2 * 2, S, 5):
+                    dr.point((xx, yy), fill=tuple(int(v) for v in back * .6))
         gap_rate = rng.uniform(.05, .35)                # some stores restock less often
         for r in range(3):
             y1 = 20 * r + 20
@@ -306,13 +350,21 @@ def make_shelves(n=1_500, seed=63, S=64):
                 else:
                     h = int(rng.integers(8, 16))
                     c = _col(rng, (.3, .9), (.4, 1))
+                    if rng.random() < .25:                          # close to the wall
+                        c = tuple(int(v) for v in back * rng.uniform(.8, 1.25) + rng.normal(0, 10, 3))
+                    if rng.random() < .15:                          # pushed to the back
+                        h, c = int(rng.integers(4, 8)), _shade(c, .5)
                     dr.rectangle([x, y1 - h, x + w - 2, y1 - 1], fill=c)
                     if rng.random() < .5:
-                        dr.rectangle([x, y1 - h + 2, x + w - 2, y1 - h + 4], fill=(240, 240, 240))
+                        dr.rectangle([x, y1 - h + 2, x + w - 2, y1 - h + 3], fill=(240, 240, 240))
+                if rng.random() < .3:                               # a price tag
+                    dr.rectangle([x + 1, y1, x + 3, y1 + 2], fill=(250, 240, 120))
                 x += w
+        if rng.random() < .5:
+            im = im.filter(ImageFilter.GaussianBlur(rng.uniform(.5, 1.0)))
         a = np.asarray(im, float)
-        a = a * np.linspace(rng.uniform(.7, 1.1), rng.uniform(.7, 1.1), S)[None, :, None]   # uneven light
-        a = a + rng.normal(0, 2, a.shape)
+        a = a * np.linspace(rng.uniform(.6, 1.1), rng.uniform(.6, 1.1), S)[None, :, None]   # uneven light
+        a = a + rng.normal(0, 5, a.shape)
         X[i] = a.clip(0, 255).astype(np.uint8)
         M[i] = np.asarray(mask)
     np.savez_compressed(HERE / "shelves.npz", images=X, masks=M)
@@ -362,7 +414,10 @@ def clause(rng, product, topic):
     return f"{topic.format(p=product)} {verb} {mod}{word}", score
 
 
-def review(rng):
+def review(rng, with_score=False):
+    """One review: product, text and stars (and, if asked, the true sentiment
+    score the stars were drawn from; Chapter 14 uses it to find the best
+    accuracy any model could reach)."""
     product = rng.choice(CLASSES)
     k = rng.choice([1, 2, 2, 3])
     topics = rng.choice(list(TOPIC), size=k, replace=False)
@@ -379,7 +434,13 @@ def review(rng):
         score = -2.0
     text = text[0].upper() + text[1:] + rng.choice([".", "!", ".", "..."])
     stars = int(np.clip(np.round(3 + 1.1 * score + rng.normal(0, .45)), 1, 5))
-    return product, text, stars
+    return (product, text, stars, score) if with_score else (product, text, stars)
+
+
+def review_scores(n=40_000, seed=64):
+    """The true sentiment score behind each review in reviews.csv, in order."""
+    rng = np.random.default_rng(seed)
+    return np.array([review(rng, with_score=True)[3] for _ in range(n)])
 
 
 def make_reviews(n=40_000, seed=64):
@@ -393,14 +454,18 @@ def make_reviews(n=40_000, seed=64):
 
 
 # ----------------------------------------------------------------- fridges
-def make_fridges(n_fridges=40, days=60, seed=65):
-    """Store fridges every 10 minutes. Some develop a fault: the compressor works harder,
-    the temperature swings grow, then the fridge fails. 'fails_24h' = 1 in the 24 hours before."""
+def make_fridges(n_fridges=120, days=60, seed=65):
+    """Store fridges every 10 minutes. Some develop a fault: the compressor works a little
+    harder and the temperature wanders more, for 1 to 5 days, then the fridge fails; a
+    quarter of faults give only hours of warning. Harmless events look similar: a door left
+    ajar for a few hours, and hot days when a store's air conditioning struggles.
+    'fails_24h' = 1 in the 24 hours before a failure."""
     import pandas as pd
     rng = np.random.default_rng(seed)
     T = days * 144
     t = np.arange(T)
     frames = []
+    hot = {s: rng.random(days) < .12 for s in range(1, n_fridges // 4 + 1)}   # store hot days
     for f in range(n_fridges):
         store = f // 4 + 1
         set_point = rng.uniform(2.5, 4.5)
@@ -412,12 +477,20 @@ def make_fridges(n_fridges=40, days=60, seed=65):
         if rng.random() < .55:                          # this fridge will fail, once or twice
             for _ in range(rng.integers(1, 3)):
                 end = int(rng.integers(144 * 8, T - 10))
-                span = int(rng.integers(144 * 2, 144 * 5))   # 2-5 days of decline
+                span = int(rng.integers(144, 144 * 5)) if rng.random() < .75 \
+                    else int(rng.integers(18, 72))      # 1-5 days of decline, or only hours
                 start = end - span
                 decay[start:end] = np.maximum(decay[start:end], np.linspace(0, 1, span) ** 2)
                 fail[end:min(T, end + 36)] = True       # 6 hours down, then repaired
-        compressor = np.clip(.35 + .05 * door + .45 * decay + rng.normal(0, .05, T), 0, 1)
-        temp = set_point + .25 * door + 2.5 * decay * (1 + np.sin(t / 3)) + rng.normal(0, .25, T)
+        nuisance = np.zeros(T)
+        for _ in range(rng.poisson(3)):                 # a door left ajar for 2-8 hours
+            a = int(rng.integers(0, T - 48))
+            nuisance[a:a + int(rng.integers(12, 48))] = rng.uniform(.5, 1)
+        heat = np.repeat(hot[store], 144) * rng.uniform(.5, 1)
+        compressor = np.clip(.35 + .05 * door + .25 * decay + .25 * nuisance + .15 * heat
+                             + rng.normal(0, .07, T), 0, 1)
+        temp = (set_point + .25 * door + 1.4 * decay * (1 + np.sin(t / 3)) + 1.5 * nuisance
+                + .6 * heat + rng.normal(0, .35, T))
         temp = np.where(fail, temp + 6 + rng.normal(0, 1, T), temp)
         compressor = np.where(fail, 0.0, compressor)
         idx = np.flatnonzero(np.diff(fail.astype(int)) == 1) + 1
@@ -436,11 +509,13 @@ def make_fridges(n_fridges=40, days=60, seed=65):
 
 if __name__ == "__main__":
     import sys
-    which = sys.argv[1:] or ["dockets", "catalogue", "supplier", "shelves", "reviews", "fridges"]
+    which = sys.argv[1:] or ["dockets", "catalogue", "newstudio", "supplier", "shelves", "reviews", "fridges"]
     if "dockets" in which:
         make_dockets()
     if "catalogue" in which:
         make_catalogue(12_000, "studio", 61, "catalogue.npz")
+    if "newstudio" in which:
+        make_new_studio()
     if "supplier" in which:
         make_catalogue(24_000, "supplier", 62, "supplier.npz")
     if "shelves" in which:

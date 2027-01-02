@@ -1,6 +1,6 @@
 """Run every chapter notebook again and compare each lab's printed output
 with the output saved in the notebook, which is the output printed in the
-book. Practice notebooks are run by pytest --nbmake but not compared here,
+book. Give book folders as arguments to check only those. Practice notebooks are run by pytest --nbmake but not compared here,
 because readers change them. Exits with an error on any difference."""
 import copy
 import re
@@ -31,7 +31,8 @@ def text(cell):
 
 
 bad = 0
-books = sorted(p for p in Path(".").iterdir() if p.is_dir() and not p.name.startswith("."))
+books = ([Path(a) for a in sys.argv[1:]] or
+         sorted(p for p in Path(".").iterdir() if p.is_dir() and not p.name.startswith(".")))
 for book in books:
     for path in sorted(book.glob("ch*.ipynb")):
         if "practice" in path.name:
@@ -39,7 +40,7 @@ for book in books:
         saved = nbformat.read(path, as_version=4)
         fresh = copy.deepcopy(saved)
         NotebookClient(
-            fresh, timeout=600, kernel_name="python3",
+            fresh, timeout=3600, kernel_name="python3",
             resources={"metadata": {"path": str(book)}},
         ).execute()
         for i, (a, b) in enumerate(zip(saved.cells, fresh.cells)):

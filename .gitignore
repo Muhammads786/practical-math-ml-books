@@ -6,3 +6,8 @@ __pycache__/
 */figure*.png
 */ch06-*.npy
 */ch07-*.json
+*/*.pt
+*/ch02-churn.npz
+*/ch13-demand.npy
+*/ch19-results.json
+*/data5/
