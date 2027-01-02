@@ -1,6 +1,7 @@
 """Run every chapter notebook again and compare each lab's printed output
-with the output saved in the notebook, which is the output printed in the
-book. Give book folders as arguments to check only those. Practice notebooks are run by pytest --nbmake but not compared here,
+with the output saved in the notebook, and with the output printed in the
+book (kept in each lab cell's metadata, book_expected, when the notebook
+is made from the book's text). Give book folders as arguments to check only those. Practice notebooks are run by pytest --nbmake but not compared here,
 because readers change them. Exits with an error on any difference."""
 import copy
 import re
@@ -31,6 +32,7 @@ def text(cell):
 
 
 bad = 0
+checked = 0          # lab outputs compared with the book's printed text
 books = ([Path(a) for a in sys.argv[1:]] or
          sorted(p for p in Path(".").iterdir() if p.is_dir() and not p.name.startswith(".")))
 for book in books:
@@ -48,8 +50,13 @@ for book in books:
                 continue
             if masked(text(a)) != masked(text(b)):
                 bad += 1
-                print(f"MISMATCH {path} cell {i}:\n  book: {text(a)!r}\n  now:  {text(b)!r}")
+                print(f"MISMATCH {path} cell {i}:\n  saved: {text(a)!r}\n  now:   {text(b)!r}")
+            book = a.metadata.get("book_expected")   # the output printed in the book
+            if book is not None and masked(book.rstrip("\n")) != masked(text(b).rstrip("\n")):
+                bad += 1
+                print(f"NOT AS PRINTED {path} cell {i}:\n  book: {book!r}\n  now:  {text(b)!r}")
+            checked += book is not None
         print(f"checked {path}")
 if bad:
     sys.exit(f"{bad} output(s) differ from the book")
-print("every output matches the book")
+print(f"every output matches the book ({checked} lab outputs compared with the printed text)")
