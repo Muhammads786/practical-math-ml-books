@@ -11,6 +11,8 @@ Files
   dockets.npz       handwritten digits from scanned delivery dockets, 28 x 28 grey
   catalogue.npz     product photos from Northstar's studio, 32 x 32 colour, 10 classes
   catalogue_newstudio.npz  2,000 photos from the new studio: warmer light, wider lens (Chapter 8)
+  catalogue_fresh.npz      4,000 later photos from the old studio, for calibration (Chapter 18)
+  catalogue_newstudio_final.npz  1,000 later new-studio photos, opened once in Chapter 19
   supplier.npz      a supplier's larger catalogue in a different photo style (pretraining)
   shelves.npz       64 x 64 shelf photos with a pixel mask of empty gaps
   reviews.csv       short customer reviews with a 1-5 star rating
@@ -509,13 +511,17 @@ def make_fridges(n_fridges=120, days=60, seed=65):
 
 if __name__ == "__main__":
     import sys
-    which = sys.argv[1:] or ["dockets", "catalogue", "newstudio", "supplier", "shelves", "reviews", "fridges"]
+    which = sys.argv[1:] or ["dockets", "catalogue", "newstudio", "fresh", "final", "supplier", "shelves", "reviews", "fridges"]
     if "dockets" in which:
         make_dockets()
     if "catalogue" in which:
         make_catalogue(12_000, "studio", 61, "catalogue.npz")
     if "newstudio" in which:
         make_new_studio()
+    if "fresh" in which:
+        make_catalogue(4_000, "studio", 67, "catalogue_fresh.npz")
+    if "final" in which:
+        make_new_studio(1_000, seed=1919, name="catalogue_newstudio_final.npz")
     if "supplier" in which:
         make_catalogue(24_000, "supplier", 62, "supplier.npz")
     if "shelves" in which:
